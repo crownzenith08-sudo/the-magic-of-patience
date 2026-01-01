@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year</title>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  font-family: serif;
+  background:#000;
+}
+
+/* BACKGROUND */
+#bg{
+  position:fixed;
+  inset:0;
+  background:url("reveal.jpg") center/cover no-repeat;
+  z-index:0;
+}
+
+/* FIREWORKS */
+#fireworks{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+}
+
+/* BLUR OVERLAY (BLURRED BEFORE UNLOCK) */
+#blurOverlay{
+  position:fixed;
+  inset:0;
+  backdrop-filter: blur(8px);
+  background: rgba(0,0,0,0.6);
+  transition: backdrop-filter 2s ease, background 2s ease;
+  pointer-events:none;
+  z-index:4;
+}
+#blurOverlay.active{
+  backdrop-filter: blur(6px);
+  background: rgba(0,90,200,0.25);
+}
+
+/* TITLE */
+#title{
+  position:absolute;
+  top:20px;
+  width:100%;
+  text-align:center;
+  font-size:64px;
+  color:#ffd700;
+  text-shadow:
+    0 0 20px gold,
+    0 0 40px gold,
+    0 0 80px rgba(255,215,0,0.9);
+  z-index:3;
+}
+
+/* MAGIC POEM */
+#magic{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:34px;
+  max-width:80vw;
+  font-family:cursive;
+  color:#ffd27d;
+  text-shadow:0 0 25px gold, 0 0 50px gold;
+  display:none;
+  z-index:5;
+  text-align:center;
+  line-height:1.6;
+}
+
+/* ENVELOPE */
+#envelope{
+  position:absolute;
+  bottom:60px;
+  left:50%;
+  transform:translateX(-50%);
+  cursor:pointer;
+  z-index:3;
+}
+#envelope img{
+  width:560px;
+}
+
+/* LETTER */
+#letter{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:70vw;
+  max-width:700px;
+  height:65vh;
+  display:none;
+  z-index:3;
+  background: linear-gradient(135deg, #f5e6b8, #e8c97a);
+  border:2px solid #c9a24d;
+  border-radius:12px;
+  box-shadow:0 0 40px rgba(255,215,0,0.6);
+}
+#letter-text{
+  padding:30px;
+  height:100%;
+  overflow-y:auto;
+  font-size:22px;
+  line-height:1.8;
+  color:#3e2a1c;
+}
+#close{
+  margin-top:20px;
+  text-align:center;
+  color:maroon;
+  cursor:pointer;
+  font-size:20px;
+}
+
+/* COUNTDOWN */
+#countdownScreen{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+  text-align:center;
+}
+#countText{
+  font-size:28px;
+  color:#ffd27d;
+}
+#timer{
+  font-size:64px;
+  color:#ffd700;
+  text-shadow:0 0 20px gold, 0 0 40px gold;
+  margin:15px 0;
+}
+#magicLine{
+  font-size:26px;
+  font-family:cursive;
+  color:#ffd27d;
+  text-shadow:0 0 15px gold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- COUNTDOWN -->
+<div id="countdownScreen">
+  <div id="countText">⏳ Unlocking in</div>
+  <div id="timer">00:00:00</div>
+  <div id="magicLine">✨ Magic awaits you ✨</div>
+</div>
+
+<div id="bg"></div>
+<canvas id="fireworks"></canvas>
+
+<div id="title">✨ Happy New Year Annie ✨</div>
+
+<!-- MAGIC POEM -->
+<div id="magic">
+At the end,<br>
+when days feel heavy and words feel few,<br>
+I know there’s always a place called you.<br><br>
+
+Not perfect moments, not loud cheer,<br>
+just quiet presence, always near.<br><br>
+
+And if the world forgets my name,<br>
+I’ll still remember who stayed the same.
+</div>
+
+<div id="envelope">
+  <img src="envelope.png">
+</div>
+
+<!-- LETTER -->
+<div id="letter">
+  <div id="letter-text">
+    In a world that moves too fast each day,<br>
+    you’re the calm peace that always stays.<br><br>
+
+    Not extravagantly loud, neither too forced,<br>
+    just always there.<br>
+    Between every lore.<br><br>
+
+    You know my chaos, my messy side,<br>
+    quiet — always wondering how?<br>
+    Because I never shared those messy sides.<br>
+    You were just a deep explorer,<br>
+    who knew it all like my childhood fairy tale.<br><br>
+
+    Well… still you stayed,<br>
+    knowing that I am just a worthless human life.<br>
+    And being you among billions of people,<br>
+    that’s how I know,<br>
+    you are the one.<br><br>
+
+    Through random talks and late-night fun,<br>
+    those silly inside jokes that only we outturn.<br>
+    Whenever my life becomes a well of giving up,<br>
+    you always came up — being the most daring,<br>
+    always claiming that the well is mine, first.<br><br>
+
+    Well, I like that about you,<br>
+    and I always do.<br><br>
+
+    No promises carved in stone or time,<br>
+    just a story that feels pure and fine.<br><br>
+
+    At the end,<br>
+    if life says you are just the first page of my life,<br>
+    then I would love tearing up the rest of the pages,<br>
+    ’cause my book would still look fine.<br><br>
+
+    <div id="close">Close</div>
+  </div>
+</div>
+
+<div id="blurOverlay"></div>
+<audio id="audio" src="voice.mp3"></audio>
+
+<script>
+/* COUNTDOWN LOGIC */
+const countdownScreen = document.getElementById("countdownScreen");
+const timerEl = document.getElementById("timer");
+const blurOverlay = document.getElementById("blurOverlay");
+
+// next midnight
+let unlockTime = new Date();
+unlockTime.setHours(24,0,0,0);
+
+function updateCountdown(){
+  const diff = unlockTime - new Date();
+
+  if(diff <= 0){
+    countdownScreen.style.display = "none";
+    blurOverlay.style.backdropFilter = "blur(0px)";
+    blurOverlay.style.background = "rgba(0,0,0,0)";
+    clearInterval(ci);
+    return;
+  }
+
+  const h = String(Math.floor(diff/3600000)).padStart(2,"0");
+  const m = String(Math.floor(diff%3600000/60000)).padStart(2,"0");
+  const s = String(Math.floor(diff%60000/1000)).padStart(2,"0");
+  timerEl.textContent = `${h}:${m}:${s}`;
+}
+
+updateCountdown();
+const ci = setInterval(updateCountdown,1000);
+
+/* LETTER LOGIC (UNCHANGED TIMINGS) */
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const magic = document.getElementById("magic");
+const audio = document.getElementById("audio");
+const closeBtn = document.getElementById("close");
+
+let blurTimer, textTimer;
+
+envelope.onclick = () => {
+  if(new Date() < unlockTime) return;
+
+  envelope.style.display = "none";
+  letter.style.display = "block";
+
+  audio.currentTime = 0;
+  audio.play();
+
+  blurOverlay.classList.remove("active");
+  magic.style.display = "none";
+  clearTimeout(blurTimer);
+  clearTimeout(textTimer);
+
+  blurTimer = setTimeout(()=>{
+    blurOverlay.classList.add("active");
+  },15000);
+
+  textTimer = setTimeout(()=>{
+    magic.style.display = "block";
+  },18000);
+};
+
+closeBtn.onclick = () => {
+  letter.style.display="none";
+  envelope.style.display="block";
+  magic.style.display="none";
+  blurOverlay.classList.remove("active");
+  audio.pause();
+  audio.currentTime=0;
+  clearTimeout(blurTimer);
+  clearTimeout(textTimer);
+};
+
+/* FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+window.onresize = ()=>{
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+};
+
+let rockets=[], lines=[];
+function launch(){
+  rockets.push({x:Math.random()*canvas.width,y:canvas.height,vy:-14});
+}
+function explode(x,y){
+  for(let i=0;i<90;i++){
+    const a=Math.random()*Math.PI*2;
+    const s=6+Math.random()*4;
+    lines.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1});
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  rockets.forEach((r,i)=>{
+    r.y+=r.vy;
+    ctx.fillStyle="gold";
+    ctx.fillRect(r.x,r.y,2,14);
+    if(r.y<canvas.height*0.45){explode(r.x,r.y);rockets.splice(i,1);}
+  });
+  lines.forEach((l,i)=>{
+    l.life-=0.02;
+    ctx.beginPath();
+    ctx.moveTo(l.x,l.y);
+    ctx.lineTo(l.x+l.vx*6,l.y+l.vy*6);
+    ctx.strokeStyle=`rgba(255,215,0,${l.life})`;
+    ctx.lineWidth=2.5;
+    ctx.shadowBlur=25;
+    ctx.shadowColor="gold";
+    ctx.stroke();
+    l.x+=l.vx;
+    l.y+=l.vy;
+    if(l.life<=0) lines.splice(i,1);
+  });
+  ctx.shadowBlur=0;
+  requestAnimationFrame(animate);
+}
+animate();
+setInterval(launch,1000);
+</script>
+
+</body>
+</html>
